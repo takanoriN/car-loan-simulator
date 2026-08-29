@@ -1,0 +1,543 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>車ローンシミュレーター</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<main class="container">
+
+    <h1>🚗 車ローンシミュレーター</h1>
+
+    <p class="description">
+        車両価格・金利・返済期間などを入力して、
+        ローンと車の月額負担をシミュレーションできます。
+    </p>
+
+
+    <!-- =========================
+         ローン条件
+    ========================== -->
+
+    <section class="input-area">
+
+        <h2>ローン条件</h2>
+
+        <label>
+            車両価格（円）
+            <input
+                type="number"
+                id="carPrice"
+                value="2000000"
+                min="0"
+            >
+        </label>
+
+        <label>
+            頭金（円）
+            <input
+                type="number"
+                id="downPayment"
+                value="500000"
+                min="0"
+            >
+        </label>
+
+        <label>
+            金利（年率）
+            <input
+                type="number"
+                id="interestRate"
+                value="3.0"
+                step="0.1"
+                min="0"
+            >
+        </label>
+
+        <label>
+            返済期間（年）
+            <input
+                type="number"
+                id="loanYears"
+                value="5"
+                min="1"
+                max="15"
+            >
+        </label>
+
+
+        <!-- ボーナス -->
+
+        <label>
+            ボーナス払い
+
+            <select id="bonusPayment">
+
+                <option value="no">
+                    なし
+                </option>
+
+                <option value="yes">
+                    あり
+                </option>
+
+            </select>
+        </label>
+
+
+        <div
+            id="bonusSettings"
+            class="bonus-settings"
+        >
+
+            <label>
+                ボーナス月の加算額（円）
+
+                <input
+                    type="number"
+                    id="bonusAmount"
+                    value="50000"
+                    min="0"
+                >
+            </label>
+
+            <label>
+                ボーナス回数（年）
+
+                <select id="bonusCount">
+
+                    <option value="2">
+                        年2回
+                    </option>
+
+                    <option value="1">
+                        年1回
+                    </option>
+
+                </select>
+
+            </label>
+
+        </div>
+
+
+        <button id="calculate">
+            計算する
+        </button>
+
+    </section>
+
+
+    <!-- =========================
+         計算結果
+    ========================== -->
+
+    <section class="result-area">
+
+        <h2>計算結果</h2>
+
+        <div class="result-grid">
+
+            <div class="result-item">
+
+                <span>借入額</span>
+
+                <strong>
+                    <span id="loanAmount">-</span> 円
+                </strong>
+
+            </div>
+
+            <div class="result-item">
+
+                <span>通常月の返済額</span>
+
+                <strong>
+                    <span id="monthlyPayment">-</span> 円
+                </strong>
+
+            </div>
+
+            <div
+                class="result-item"
+                id="bonusPaymentResult"
+            >
+
+                <span>ボーナス月の返済額</span>
+
+                <strong>
+                    <span id="bonusMonthlyPayment">-</span> 円
+                </strong>
+
+            </div>
+
+            <div class="result-item">
+
+                <span>総返済額</span>
+
+                <strong>
+                    <span id="totalPayment">-</span> 円
+                </strong>
+
+            </div>
+
+            <div class="result-item">
+
+                <span>利息総額</span>
+
+                <strong>
+                    <span id="totalInterest">-</span> 円
+                </strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         購入診断入力
+    ========================== -->
+
+    <section class="diagnosis-input">
+
+        <h2>💰 購入診断</h2>
+
+        <label>
+            月収（手取り・円）
+
+            <input
+                type="number"
+                id="monthlyIncome"
+                value="250000"
+                min="0"
+            >
+        </label>
+
+        <label>
+            住居費（月額・円）
+
+            <input
+                type="number"
+                id="housingCost"
+                value="50000"
+                min="0"
+            >
+        </label>
+
+        <label>
+            生活費（月額・円）
+
+            <input
+                type="number"
+                id="livingCost"
+                value="100000"
+                min="0"
+            >
+        </label>
+
+        <label>
+            その他の支出（月額・円）
+
+            <input
+                type="number"
+                id="otherCost"
+                value="30000"
+                min="0"
+            >
+        </label>
+
+    </section>
+
+
+    <!-- =========================
+         維持費
+    ========================== -->
+
+    <section class="maintenance-input">
+
+        <h2>🔧 車の維持費</h2>
+
+        <label>
+            駐車場代（月額・円）
+
+            <input
+                type="number"
+                id="parkingCost"
+                value="10000"
+                min="0"
+            >
+        </label>
+
+        <label>
+            任意保険（月額・円）
+
+            <input
+                type="number"
+                id="insuranceCost"
+                value="8000"
+                min="0"
+            >
+        </label>
+
+        <label>
+            ガソリン代（月額・円）
+
+            <input
+                type="number"
+                id="gasolineCost"
+                value="8000"
+                min="0"
+            >
+        </label>
+
+        <label>
+            税金・車検・メンテナンス（月額換算・円）
+
+            <input
+                type="number"
+                id="maintenanceCost"
+                value="5000"
+                min="0"
+            >
+        </label>
+
+    </section>
+
+
+    <!-- =========================
+         車の月額費用
+    ========================== -->
+
+    <section class="maintenance-result">
+
+        <h2>🚙 毎月の車費用</h2>
+
+        <div class="maintenance-item">
+            <span>ローン</span>
+            <strong>
+                <span id="carLoanCost">-</span> 円
+            </strong>
+        </div>
+
+        <div class="maintenance-item">
+            <span>駐車場</span>
+            <strong>
+                <span id="parkingResult">-</span> 円
+            </strong>
+        </div>
+
+        <div class="maintenance-item">
+            <span>任意保険</span>
+            <strong>
+                <span id="insuranceResult">-</span> 円
+            </strong>
+        </div>
+
+        <div class="maintenance-item">
+            <span>ガソリン</span>
+            <strong>
+                <span id="gasolineResult">-</span> 円
+            </strong>
+        </div>
+
+        <div class="maintenance-item">
+            <span>税金・車検・メンテナンス</span>
+            <strong>
+                <span id="maintenanceResult">-</span> 円
+            </strong>
+        </div>
+
+        <div class="maintenance-total">
+            <span>車の月額負担</span>
+            <strong>
+                <span id="totalCarCost">-</span> 円
+            </strong>
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         購入診断結果
+    ========================== -->
+
+    <section class="diagnosis-result">
+
+        <h2>購入診断結果</h2>
+
+        <div class="diagnosis-status">
+
+            <span id="diagnosisIcon">
+                -
+            </span>
+
+            <strong id="diagnosisText">
+                ローンを計算すると診断できます
+            </strong>
+
+        </div>
+
+        <div class="diagnosis-item">
+
+            <span>
+                毎月の余裕額
+            </span>
+
+            <strong>
+                <span id="remainingMoney">-</span> 円
+            </strong>
+
+        </div>
+
+        <div class="diagnosis-item">
+
+            <span>
+                車の月額負担率
+            </span>
+
+            <strong>
+                <span id="carBurdenRate">-</span> %
+            </strong>
+
+        </div>
+
+        <p id="diagnosisComment">
+            ローンを計算してください。
+        </p>
+
+    </section>
+
+
+    <!-- =========================
+         残高グラフ
+    ========================== -->
+
+    <section class="chart-area">
+
+        <h2>
+            ローン残高の推移
+        </h2>
+
+        <div class="chart-container">
+
+            <canvas id="balanceChart"></canvas>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         元金・利息グラフ
+    ========================== -->
+
+    <section class="chart-area">
+
+        <h2>
+            元金と利息
+        </h2>
+
+        <div class="chart-container">
+
+            <canvas id="interestChart"></canvas>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         返済期間比較
+    ========================== -->
+
+    <section class="comparison-area">
+
+        <h2>
+            返済期間別の比較
+        </h2>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>返済期間</th>
+                        <th>月々の返済額</th>
+                        <th>利息総額</th>
+                        <th>総返済額</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="comparisonTable">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         返済予定表
+    ========================== -->
+
+    <section class="schedule-area">
+
+        <h2>
+            返済予定表
+        </h2>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>回数</th>
+                        <th>返済額</th>
+                        <th>元金</th>
+                        <th>利息</th>
+                        <th>残高</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="paymentSchedule">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- Chart.js -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- 自分のJavaScript -->
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
+

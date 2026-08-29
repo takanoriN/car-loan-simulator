@@ -1,0 +1,279 @@
+
+/* ==============================
+   全体
+============================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px 15px;
+    background: #f4f6f8;
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+    color: #333;
+}
+
+
+/* ==============================
+   コンテナ
+============================== */
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+
+/* ==============================
+   タイトル
+============================== */
+
+h1 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.description {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+
+/* ==============================
+   セクション
+============================== */
+
+section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+section h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+
+/* ==============================
+   入力
+============================== */
+
+label {
+    display: block;
+    margin-bottom: 18px;
+    font-weight: bold;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+
+/* ==============================
+   ボーナス設定
+============================== */
+
+.bonus-settings {
+    display: none;
+    padding: 15px;
+    margin-bottom: 15px;
+    background: #f5f5f5;
+    border-radius: 8px;
+}
+
+
+/* ==============================
+   ボタン
+============================== */
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background: #222;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+
+/* ==============================
+   計算結果
+============================== */
+
+.result-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(2, 1fr);
+    gap: 12px;
+}
+
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    background: #f7f7f7;
+    border-radius: 8px;
+}
+
+.result-item strong {
+    font-size: 18px;
+}
+
+
+/* ==============================
+   維持費
+============================== */
+
+.maintenance-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 13px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.maintenance-total {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+    padding: 18px;
+    background: #f1f1f1;
+    border-radius: 8px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+
+/* ==============================
+   購入診断
+============================== */
+
+.diagnosis-status {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px;
+    margin-bottom: 15px;
+    background: #f7f7f7;
+    border-radius: 8px;
+}
+
+#diagnosisIcon {
+    font-size: 28px;
+}
+
+.diagnosis-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+#diagnosisComment {
+    margin-top: 20px;
+    line-height: 1.7;
+}
+
+
+/* ==============================
+   グラフ
+============================== */
+
+.chart-container {
+    position: relative;
+
+    width: 100%;
+
+    /* 縦長になるのを防ぐ */
+    height: 320px;
+}
+
+.chart-container canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+
+/* ==============================
+   テーブル
+============================== */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+th,
+td {
+    padding: 12px;
+    text-align: right;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background: #f1f1f1;
+    text-align: center;
+}
+
+td:first-child {
+    text-align: center;
+}
+
+
+/* ==============================
+   スマホ
+============================== */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px 10px;
+    }
+
+    section {
+        padding: 18px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .result-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-container {
+        height: 260px;
+    }
+
+}
